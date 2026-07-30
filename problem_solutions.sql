@@ -248,3 +248,69 @@ SELECT * FROM albums WHERE release_year IS NOT NULL ORDER BY release_year LIMIT 
 
 -- 4
 
+USE record_company;
+SELECT DISTINCT bands.name AS "Band Name" FROM bands
+JOIN albums 
+WHERE bands.id = albums.band_id;
+
+-- 5
+
+SELECT DISTINCT bands.name as "Band Name" FROM bands
+LEFT JOIN albums ON bands.id = albums.band_id
+WHERE albums.id IS NULL;
+
+-- 6
+
+SELECT albums.name AS "Album Name", SUM(songs.length) AS album_length
+FROM albums
+JOIN songs ON albums.id = songs.album_id
+GROUP BY albums.id, albums.name
+ORDER BY album_length DESC
+LIMIT 1;
+
+-- 7 
+
+UPDATE albums
+SET release_year = 1986
+WHERE release_year IS NULL AND id = 4;
+
+-- 8
+
+INSERT INTO bands(name) VALUES ("Kid Kapichi");
+INSERT INTO albums(name,release_year,band_id) VALUES ("There Goes The Neighbourhood",2024,8);
+SELECT * FROM bands
+JOIN albums
+ON bands.id = albums.band_id;
+
+-- 9 
+
+DELETE FROM albums 
+WHERE albums.name = "There Goes The Neighbourhood" AND id = 19;
+
+DELETE FROM bands
+WHERE bands.name = "Kid Kapichi" AND id = 8;
+
+-- 10
+SELECT albums.name AS "Album Name", SUM(songs.length) AS album_length
+FROM albums
+JOIN songs ON albums.id = songs.album_id
+GROUP BY albums.id, albums.name
+ORDER BY album_length DESC
+LIMIT 1;
+
+SELECT AVG(songs.length) as "Average Song Duration" FROM songs;
+
+-- 11
+
+SELECT albums.name as "Album Name", albums.release_year as "Release Year", MAX(songs.length) AS max_length
+FROM albums
+JOIN songs ON albums.id = songs.album_id
+GROUP BY albums.id, albums.name;
+
+-- 12
+
+SELECT bands.name as "Band Name", COUNT(songs.name) AS song_count
+FROM bands
+JOIN albums ON bands.id = albums.band_id
+JOIN songs ON songs.album_id = albums.id
+GROUP BY bands.id, bands.name;
